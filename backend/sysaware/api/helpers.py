@@ -28,7 +28,7 @@ def validate_host_and_port(host: str, port: int):
     if not 1 <= port <= 65535:
         raise HTTPException(status_code=400, detail="Port must be between 1 and 65535.")
     host_clean = host.strip().lower()
-    if host_clean in ALLOWED_PROXIES:
+    if host_clean in {h.lower() for h in ALLOWED_PROXIES}:
         return
     if host_clean == "localhost":
         return
